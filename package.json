@@ -1,0 +1,37 @@
+{
+  "name": "nexus-ai",
+  "version": "0.0.1",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "npx nx run-many -t dev",
+    "build": "npx nx run-many -t build",
+    "desktop": "npx nx run desktop:dev",
+    "brain": "cd apps/brain && python -m src.server.api"
+  },
+  "devDependencies": {
+    "nx": "^22.3.3",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild",
+      "@electron/rebuild",
+      "cpu-features",
+      "ssh2"
+    ],
+    "overrides": {
+      "glob": "^10.4.5",
+      "rimraf": "^5.0.10",
+      "inflight": "npm:empty-npm-package@1.0.0",
+      "eslint": "^9.34.0",
+      "sourcemap-codec": "npm:@jridgewell/sourcemap-codec@^1.4.15",
+      "@npmcli/move-file": "npm:@npmcli/fs@^3.1.0"
+    },
+    "patchedDependencies": {}
+  }
+}

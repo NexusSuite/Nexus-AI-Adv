@@ -1,0 +1,189 @@
+:root {
+  color-scheme: light;
+  --window-icon-height: 16px;
+  --window-title-margin: 12px;
+  --window-titlebar-height: 40px;
+  --window-titlebar-font-size: 12px;
+  --window-scrollbar-width: 10px;
+  --window-mac-titlebar-controls-margin: 80px;
+  --window-background-transition-duration: 0.2s;
+  --window-titlebar-font-weight: 500;
+  --window-c-popup-font-weight: 500;
+
+  --window-c-background: var(--background);
+  /* BINDING TITLEBAR TO SIDEBAR COLOR */
+  --window-c-titlebar-background: var(--sidebar);
+  --window-c-titlebar-border: var(--sidebar-border);
+  --window-c-text: var(--sidebar-foreground);
+  --window-c-hover: var(--sidebar-accent);
+  --window-c-popup-background: var(--popover);
+  --window-c-popup-border: var(--border);
+  --window-c-popup-shadow: oklch(0 0 0 / 6%);
+  --window-c-separator: var(--border);
+  --window-c-control-hover: var(--sidebar-accent);
+  --window-c-control-close-hover: oklch(0.577 0.245 27.325);
+  --window-c-control-close-hover-text: oklch(1 0 0);
+  --window-c-scrollbar-track: transparent;
+  --window-c-scrollbar-thumb: oklch(0.552 0.016 285.938 / 30%);
+  --window-c-scrollbar-thumb-hover: oklch(0.552 0.016 285.938 / 50%);
+  --window-c-text-shadow: none;
+}
+
+.dark {
+  color-scheme: dark;
+  --window-titlebar-font-weight: normal;
+  --window-c-popup-font-weight: normal;
+
+  --window-c-background: var(--background);
+  /* BINDING TITLEBAR TO SIDEBAR COLOR */
+  --window-c-titlebar-background: var(--sidebar);
+  --window-c-titlebar-border: var(--sidebar-border);
+  --window-c-text: var(--sidebar-foreground);
+  --window-c-hover: var(--sidebar-accent);
+  --window-c-popup-background: var(--popover);
+  --window-c-popup-border: var(--border);
+  --window-c-popup-shadow: oklch(0 0 0 / 40%);
+  --window-c-separator: var(--border);
+  --window-c-control-hover: var(--sidebar-accent);
+  --window-c-control-close-hover: oklch(0.704 0.191 22.216);
+  --window-c-control-close-hover-text: oklch(1 0 0);
+  --window-c-scrollbar-track: transparent;
+  --window-c-scrollbar-thumb: oklch(0.705 0.015 286.067 / 30%);
+  --window-c-scrollbar-thumb-hover: oklch(0.705 0.015 286.067 / 50%);
+  --window-c-text-shadow: none;
+}
+
+.window-frame {
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  background-color: var(--window-c-background);
+  transition: background-color var(--window-background-transition-duration) ease;
+}
+
+.window-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.window-titlebar {
+  display: flex;
+  position: relative;
+  height: var(--window-titlebar-height);
+  align-items: center;
+  -webkit-app-region: drag;
+  background-color: var(--window-c-titlebar-background);
+  color: var(--window-c-text);
+  justify-content: space-between;
+  padding-right: 0;
+}
+
+.window-titlebar-left {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.window-titlebar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  height: 100%;
+}
+
+.window-titlebar-icon img {
+  width: 16px;
+  height: 16px;
+}
+
+.window-titlebar-title {
+  font-size: var(--window-titlebar-font-size);
+  font-weight: var(--window-titlebar-font-weight, normal);
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window-titlebar-controls {
+  display: flex;
+  height: 100%;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-controlButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 100%;
+  cursor: default;
+  background-color: transparent;
+  transition: background-color 0.1s;
+}
+
+.titlebar-controlButton:hover {
+  background-color: var(--window-c-control-hover);
+}
+
+.titlebar-controlButton[aria-label='close']:hover {
+  background-color: var(--window-c-control-close-hover);
+  color: var(--window-c-control-close-hover-text, inherit);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--window-c-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--window-c-scrollbar-thumb);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--window-c-scrollbar-thumb-hover);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: var(--window-c-scrollbar-thumb);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--window-c-scrollbar-thumb-hover);
+}
+
+@keyframes highlight-fade {
+  0% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+  20% {
+    background-color: oklch(0.627 0.265 289.176 / 15%);
+    box-shadow: 0 0 0 4px oklch(0.627 0.265 289.176 / 10%);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.highlight-message {
+  animation: highlight-fade 2.5s ease-in-out forwards;
+  position: relative;
+  z-index: 10;
+}

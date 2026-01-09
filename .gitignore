@@ -1,0 +1,10 @@
+node_modules
+venv
+dist
+out
+temp
+.DS_Store
+.nx
+*.log*
+*.gguf
+*.bin

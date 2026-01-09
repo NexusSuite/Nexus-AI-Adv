@@ -1,0 +1,23 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "composite": true,
+    "jsx": "react-jsx",
+    "noEmit": false,
+    "emitDeclarationOnly": true,
+    "declaration": true,
+    "declarationMap": true,
+    "allowImportingTsExtensions": false
+  },
+  "include": ["src/**/*", "../../shared/hooks/src/useMainLayout.ts"],
+  "references": [
+    { "path": "../../shared/lib" },
+    { "path": "../../shared/types" },
+    { "path": "../../shared/config" },
+    { "path": "../../shared/hooks" },
+    { "path": "../../engine" },
+    { "path": "../icons" },
+    { "path": "../../data" }
+  ]
+}

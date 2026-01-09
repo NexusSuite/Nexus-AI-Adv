@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "composite": true,
+    "moduleResolution": "bundler",
+    "types": ["node", "electron-vite/node"],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@/app/*": ["./app/*"],
+      "@/lib/*": ["./electron/*"],
+      "@/conveyor/*": ["./electron/conveyor/*"],
+      "@/resources/*": ["./electron/resources/*"]
+    }
+  },
+  "include": ["electron/main/index.d.ts", "electron.vite.config.*", "electron/**/*"]
+}

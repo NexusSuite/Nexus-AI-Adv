@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "baseUrl": ".",
+    "paths": {
+      "@nexus/ui": ["packages/foundations/ui/src/index.ts"],
+      "@nexus/icons": ["packages/foundations/icons/src/index.ts"],
+      "@nexus/theme": ["packages/foundations/theme/src/index.ts"],
+      "@nexus/data": ["packages/data/src/index.ts"],
+      "@nexus/shared/*": ["packages/shared/*/src/index.ts"],
+      "@nexus/types": ["packages/shared/types/src/index.ts"],
+      "@nexus/lib": ["packages/shared/lib/src/index.ts"],
+      "@nexus/lib/*": ["packages/shared/lib/src/*"],
+      "@nexus/hooks": ["packages/shared/hooks/src/index.ts"],
+      "@nexus/engine": ["packages/engine/src/index.ts"],
+      "@nexus/engine/*": ["packages/engine/src/*"],
+      "@nexus/store": ["packages/shared/store/src/index.ts"],
+      "@nexus/config": ["packages/shared/config/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules"]
+}

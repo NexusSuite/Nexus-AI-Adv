@@ -1,0 +1,22 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@/app/*": ["./app/*"],
+      "@/lib/*": ["./electron/*"],
+      "@/conveyor/*": ["./electron/conveyor/*"],
+      "@/resources/*": ["./electron/resources/*"],
+      "@nexus/lib": ["../../packages/shared/lib/src"],
+      "@nexus/lib/*": ["../../packages/shared/lib/src/*"],
+      "@nexus/ui": ["../../packages/foundations/ui/src"],
+      "@nexus/feedback": ["../../packages/feedback/src"],
+      "@nexus/types": ["../../packages/shared/types/src"],
+      "@nexus/icons": ["../../packages/foundations/icons/src"],
+      "@nexus/theme": ["../../packages/foundations/theme/src/index.css"]
+    }
+  },
+  "include": ["app", "electron", "electron.vite.config.ts"],
+  "references": [{ "path": "./tsconfig.node.json" }, { "path": "./tsconfig.web.json" }]
+}

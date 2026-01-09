@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Suite - Design Guidelines</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: 240 10% 3.9%;
+            --foreground: 0 0% 98%;
+            --muted: 240 3.7% 15.9%;
+            --muted-foreground: 240 5% 64.9%;
+            --popover: 240 10% 3.9%;
+            --popover-foreground: 0 0% 98%;
+            --card: 240 10% 3.9%;
+            --card-foreground: 0 0% 98%;
+            --border: 240 3.7% 15.9%;
+            --input: 240 3.7% 15.9%;
+            --primary: 0 0% 98%;
+            --primary-foreground: 240 5.9% 10%;
+            --secondary: 240 3.7% 15.9%;
+            --secondary-foreground: 0 0% 98%;
+            --accent: 240 3.7% 15.9%;
+            --accent-foreground: 0 0% 98%;
+            --destructive: 0 62.8% 30.6%;
+            --destructive-foreground: 0 0% 98%;
+            --ring: 240 4.9% 83.9%;
+            --radius: 1rem;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-shadow {
+            shadow-[0_32px_64px_-12px_rgba(0,0,0,0.4)];
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: hsl(var(--muted));
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="p-8 custom-scrollbar">
+    <div class="max-w-6xl mx-auto space-y-16">
+        
+        <!-- Header -->
+        <header class="space-y-4 border-b border-white/10 pb-12">
+            <div class="flex items-center gap-4">
+                <div class="h-12 w-12 bg-white rounded-2xl flex items-center justify-center">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h1 class="text-4xl font-extrabold tracking-tight">Nexus Suite Design Guidelines</h1>
+            </div>
+            <p class="text-muted-foreground text-lg max-w-2xl">
+                The visual and structural blueprint for Nexus Suite. Professional, high-performance UI patterns for next-generation tools.
+            </p>
+        </header>
+
+        <!-- Core Philosophy -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-6 rounded-3xl glass space-y-4">
+                <div class="h-10 w-10 bg-blue-500/20 text-blue-400 rounded-xl flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <h3 class="font-bold text-lg">Atomic Operations</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">Every UI interaction should be atomic and clear. No ambiguity in state transitions.</p>
+            </div>
+            <div class="p-6 rounded-3xl glass space-y-4">
+                <div class="h-10 w-10 bg-amber-500/20 text-amber-400 rounded-xl flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+                </div>
+                <h3 class="font-bold text-lg">Precision Layouts</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">Strict adherence to spacing, alignment, and hierarchical visual order.</p>
+            </div>
+            <div class="p-6 rounded-3xl glass space-y-4">
+                <div class="h-10 w-10 bg-purple-500/20 text-purple-400 rounded-xl flex items-center justify-center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg">Pro-First Polish</h3>
+                <p class="text-sm text-muted-foreground leading-relaxed">Enterprise-grade patterns only. No MVPs. Every detail must feel final.</p>
+            </div>
+        </section>
+
+        <!-- Components Showcase -->
+        <section class="space-y-8">
+            <h2 class="text-2xl font-bold border-l-4 border-white pl-4">Component Patterns</h2>
+            
+            <div class="grid grid-cols-1 gap-12">
+                
+                <!-- Chat Page Layout Pattern -->
+                <div class="space-y-6">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-semibold text-muted-foreground">01. Chat Page Layout</h3>
+                        <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-bold tracking-widest uppercase">Production Grade</span>
+                    </div>
+                    <div class="relative bg-black border border-white/5 rounded-[2rem] p-8 aspect-[16/9] overflow-hidden group">
+                        <!-- Mock App Structure -->
+                        <div class="h-full flex gap-4">
+                            <!-- Sidebar -->
+                            <div class="w-16 h-full glass rounded-2xl flex flex-col items-center py-4 gap-4">
+                                <div class="w-10 h-10 bg-white/10 rounded-xl"></div>
+                                <div class="w-10 h-10 bg-white/5 rounded-xl"></div>
+                                <div class="w-10 h-10 bg-white/5 rounded-xl"></div>
+                            </div>
+                            <!-- Main Content -->
+                            <div class="flex-1 flex flex-col gap-4">
+                                <div class="h-12 glass rounded-2xl flex items-center px-4">
+                                    <div class="w-32 h-2 bg-white/10 rounded-full"></div>
+                                </div>
+                                <div class="flex-1 glass rounded-3xl p-6 relative">
+                                    <!-- Centered Modal Example -->
+                                    <div class="absolute inset-0 flex items-center justify-center p-8 bg-black/40 backdrop-blur-sm rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <div class="w-full max-w-md bg-zinc-900 border border-white/10 rounded-3xl shadow-2xl p-6 space-y-4 scale-90 group-hover:scale-100 transition-transform duration-300">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-8 h-8 bg-white/10 rounded-lg"></div>
+                                                    <div class="h-3 w-24 bg-white/20 rounded-full"></div>
+                                                </div>
+                                                <div class="w-6 h-6 bg-white/5 rounded-md"></div>
+                                            </div>
+                                            <div class="space-y-2">
+                                                <div class="h-2 w-full bg-white/5 rounded-full"></div>
+                                                <div class="h-2 w-3/4 bg-white/5 rounded-full"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-4">
+                                        <div class="flex gap-4">
+                                            <div class="w-8 h-8 bg-white/10 rounded-full"></div>
+                                            <div class="w-48 h-12 bg-white/5 rounded-2xl"></div>
+                                        </div>
+                                        <div class="flex flex-row-reverse gap-4">
+                                            <div class="w-8 h-8 bg-blue-500/20 rounded-full border border-blue-500/30"></div>
+                                            <div class="w-64 h-24 bg-blue-500/10 rounded-2xl border border-blue-500/20"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Right Panel -->
+                            <div class="w-64 h-full glass rounded-3xl p-4 flex flex-col gap-4">
+                                <div class="h-8 flex gap-2">
+                                    <div class="flex-1 bg-white/10 rounded-lg"></div>
+                                    <div class="flex-1 bg-white/5 rounded-lg"></div>
+                                </div>
+                                <div class="flex-1 bg-white/5 rounded-2xl"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Color Palette -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-semibold text-muted-foreground">02. Semantic Color System</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="space-y-2">
+                            <div class="h-24 rounded-2xl bg-white border border-white/10"></div>
+                            <div class="flex justify-between items-center px-1">
+                                <span class="text-[10px] font-bold mono">PRIMARY</span>
+                                <span class="text-[10px] text-muted-foreground">#FFFFFF</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="h-24 rounded-2xl bg-[#09090b] border border-white/10"></div>
+                            <div class="flex justify-between items-center px-1">
+                                <span class="text-[10px] font-bold mono">BACKGROUND</span>
+                                <span class="text-[10px] text-muted-foreground">#09090B</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="h-24 rounded-2xl bg-[#3b82f6] border border-white/10"></div>
+                            <div class="flex justify-between items-center px-1">
+                                <span class="text-[10px] font-bold mono">ACCENT (BLUE)</span>
+                                <span class="text-[10px] text-muted-foreground">#3B82F6</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="h-24 rounded-2xl bg-[#f59e0b] border border-white/10"></div>
+                            <div class="flex justify-between items-center px-1">
+                                <span class="text-[10px] font-bold mono">WARNING</span>
+                                <span class="text-[10px] text-muted-foreground">#F59E0B</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typography -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-semibold text-muted-foreground">03. Typography Hierarchy</h3>
+                    <div class="p-8 rounded-[2rem] glass space-y-8">
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.2em] mb-2 block">Heading 1 / Display</span>
+                            <h4 class="text-5xl font-extrabold tracking-tight">The Future of Creative AI.</h4>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.2em] mb-2 block">Heading 2 / Section</span>
+                            <h4 class="text-2xl font-bold">Intelligent Interface Orchestration</h4>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.2em] mb-2 block">Body Text</span>
+                            <p class="text-muted-foreground leading-relaxed max-w-xl">
+                                Leveraging advanced machine learning to automate complex UI workflows, ensuring consistency across enterprise platforms while maintaining artistic integrity.
+                            </p>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-blue-400 uppercase tracking-[0.2em] mb-2 block">Mono / Code</span>
+                            <code class="mono text-sm bg-white/5 px-3 py-1.5 rounded-lg border border-white/10 text-white/80">
+                                const orchestrator = new UIEngine({ atomic: true });
+                            </code>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- UI Elements Matrix -->
+        <section class="space-y-8 pb-20">
+            <h2 class="text-2xl font-bold border-l-4 border-white pl-4">UI Matrix</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Buttons -->
+                <div class="p-8 rounded-[2rem] glass space-y-6">
+                    <h4 class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Interaction States</h4>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="px-6 py-3 bg-white text-black font-bold rounded-xl hover:scale-105 transition-transform">Primary Action</button>
+                        <button class="px-6 py-3 bg-white/5 border border-white/10 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">Secondary</button>
+                        <button class="px-6 py-3 bg-destructive/10 border border-destructive/20 text-destructive font-bold rounded-xl">Destructive</button>
+                    </div>
+                </div>
+
+                <!-- Inputs -->
+                <div class="p-8 rounded-[2rem] glass space-y-6">
+                    <h4 class="text-sm font-bold uppercase tracking-widest text-muted-foreground">Form Controls</h4>
+                    <div class="space-y-4">
+                        <div class="relative">
+                            <input type="text" placeholder="Search parameters..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:border-white/20 focus:outline-none transition-all placeholder:text-muted-foreground/50">
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="h-6 w-11 bg-white/10 rounded-full relative p-1">
+                                <div class="h-4 w-4 bg-white rounded-full"></div>
+                            </div>
+                            <span class="text-sm font-medium">Toggle Mode</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-white/10 pt-8 pb-12 flex justify-between items-center">
+            <p class="text-[10px] font-bold mono text-muted-foreground uppercase tracking-widest">Nexus Suite v2.0 // Core Design Engine</p>
+            <p class="text-[10px] font-bold mono text-muted-foreground uppercase tracking-widest">© 2025 Omar Lead Design</p>
+        </footer>
+
+    </div>
+</body>
+</html>

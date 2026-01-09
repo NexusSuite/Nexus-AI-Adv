@@ -1,0 +1,55 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "composite": true,
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "types": [
+      "electron-vite/node"
+    ],
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      "@/app/*": [
+        "./app/*"
+      ],
+      "@/lib/*": [
+        "./electron/*"
+      ],
+      "@/conveyor/*": [
+        "./electron/conveyor/*"
+      ],
+      "@/resources/*": [
+        "./electron/resources/*"
+      ],
+      "@nexus/feedback": ["../../packages/feedback/src/index.ts"],
+      "@nexus/config": ["../../packages/shared/config/src/index.ts"],
+      "@nexus/hooks": ["../../packages/shared/hooks/src/index.ts"],
+      "@nexus/store": ["../../packages/shared/store/src/index.ts"],
+      "@nexus/types": ["../../packages/shared/types/src/index.ts"],
+      "@nexus/lib": ["../../packages/shared/lib/src/index.ts"],
+      "@nexus/lib/*": ["../../packages/shared/lib/src/*"],
+      "@nexus/icons": ["../../packages/foundations/icons/src/index.ts"],
+      "@nexus/theme": ["../../packages/foundations/theme/src/index.css"],
+      "@nexus/ui": ["../../packages/foundations/ui/src/index.ts"],
+      "@nexus/*": ["../../packages/*"]
+    }
+  },
+  "include": [
+    "app/index.d.ts",
+    "app/**/*",
+    "electron/**/*",
+    "../../packages/**/*"
+  ]
+}

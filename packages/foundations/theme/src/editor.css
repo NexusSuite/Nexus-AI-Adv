@@ -1,0 +1,70 @@
+:root {
+  --editor-bg: #ffffff;
+  --editor-border: #d9d9d9;
+  --editor-border-hover: #4096ff;
+  --editor-primary: #1677ff;
+  --editor-primary-hover: #4096ff;
+  --editor-primary-bg: #e6f4ff;
+  --editor-text: rgba(0, 0, 0, 0.85);
+  --editor-text-secondary: rgba(0, 0, 0, 0.45);
+  --editor-ghost-hover: #f5f5f5;
+  
+  /* Compact Tokens */
+  --editor-h-unit: 28px;
+  --editor-h-sm: 24px;
+  --editor-h-xs: 20px;
+  --editor-radius: 6px;
+  --editor-radius-sm: 4px;
+  --editor-font-size: 11px;
+  --editor-font-size-sm: 10px;
+  --editor-font-size-xs: 9px;
+}
+
+.pro-editor-system {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pro-editor-toolbar {
+  height: 40px;
+  border-bottom: 1px solid var(--editor-border);
+  background: var(--editor-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.pro-editor-panel {
+  background: var(--editor-bg);
+  border-radius: var(--editor-radius);
+  border: 1px solid var(--editor-border);
+  box-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12);
+}
+
+.pro-editor-input {
+  height: var(--editor-h-unit);
+  font-size: var(--editor-font-size);
+  border-radius: var(--editor-radius-sm);
+  padding: 0 8px;
+}
+
+.pro-editor-btn {
+  height: var(--editor-h-unit);
+  font-size: var(--editor-font-size);
+  border-radius: var(--editor-radius-sm);
+  font-weight: 500;
+}
+
+.pro-editor-label {
+  font-size: var(--editor-font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--editor-text-secondary);
+}
+
+.pro-editor-drag-handle {
+  cursor: move;
+}
+
+.pro-editor-drag-handle:active {
+  cursor: grabbing;
+}

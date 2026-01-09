@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import './window.css';
+@import "../../../../packages/foundations/theme/src/index.css";
+
+@layer base {
+  html, body, #app {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+@source "../**/*.tsx";
+@source "../../../../packages/foundations/ui/src/**/*.tsx";
+@source "../../../../packages/engine/src/**/*.tsx";
+
+@keyframes recording-bar {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.8); }
+}
